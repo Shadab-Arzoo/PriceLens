@@ -80,7 +80,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.pricelens.core.designsystem.AppleGroupedBackgroundLight
+import com.pricelens.core.designsystem.AppleSecondaryGroupedDark
+import com.pricelens.core.designsystem.DarkGlassSurface
 import com.pricelens.core.designsystem.ElectricBlue
+import com.pricelens.core.designsystem.LightBackgroundStart
 import com.pricelens.core.designsystem.PriceLensTheme
 import com.pricelens.core.designsystem.components.GlassCard
 import com.pricelens.core.preferences.UserPreferencesRepository
@@ -125,10 +129,19 @@ fun PriceLensLabsBottomSheet(
         label = "alertWiggle"
     )
 
+    val isCupertino = PriceLensTheme.isCupertino
+    val sheetContainerColor = when {
+        isCupertino && isDark -> AppleSecondaryGroupedDark
+        isCupertino -> AppleGroupedBackgroundLight
+        isDark -> DarkGlassSurface.copy(alpha = 1f)
+        else -> LightBackgroundStart
+    }
+
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = PriceLensTheme.glassColors.surfaceGlass,
+        containerColor = sheetContainerColor,
+        scrimColor = Color.Black.copy(alpha = if (isDark) 0.56f else 0.40f),
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         dragHandle = {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
